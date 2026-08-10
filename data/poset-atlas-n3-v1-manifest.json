@@ -1,0 +1,29 @@
+{
+  "data_file": "poset-atlas-n3-v1.jsonl",
+  "data_sha256": "8e3e4f0618d87221fc80d827240c2af0d722f9eea495ab2f5455eac0f4be64a2",
+  "dataset": "complete atlas of unlabeled posets of order 3",
+  "expected_record_count": 5,
+  "generator": "scripts/build_poset_atlas.py",
+  "identifier_definition": "poset-v1: followed by the lexicographically least four-hex-digit-per-vertex strict-upper-set witness over all vertex labelings",
+  "order": 3,
+  "record_count": 5,
+  "schema_version": "poset-atlas-v1",
+  "summary": {
+    "balance": {
+      "1/2": 3,
+      "1/3": 1,
+      "chain": 1
+    },
+    "gpc_certificate_coarse": {
+      "chain": 1,
+      "pair": 4
+    },
+    "majority_cycle_spectrum": {
+      "acyclic": 5
+    },
+    "ordinal_indecomposable": {
+      "false": 3,
+      "true": 2
+    }
+  }
+}

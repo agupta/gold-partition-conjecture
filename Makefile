@@ -1,5 +1,6 @@
-.PHONY: all programs census-programs check check-python check-programs \
-	check-differential check-shards check-census check-certificate paper clean
+.PHONY: all programs census-programs check check-python check-atlas \
+	check-programs check-differential check-shards check-census \
+	check-certificate paper clean
 
 PAPER_ENV = SOURCE_DATE_EPOCH=1784937600 FORCE_SOURCE_DATE=1
 
@@ -13,8 +14,13 @@ census-programs:
 
 check-python:
 	python3 -m unittest -v tests.test_aggregate tests.test_aggregate_census \
-		tests.test_analyze_witness_archive
+		tests.test_analyze_witness_archive tests.test_poset_atlas
 	python3 tests/reference_gpc.py 7
+
+check-atlas:
+	python3 tests/validate_poset_atlas.py \
+		data/poset-atlas-n6-v1.jsonl \
+		data/poset-atlas-n6-v1-manifest.json
 
 check-programs: programs
 	python3 tests/check_programs.py build/gpc build/majority_census
@@ -32,7 +38,7 @@ check-census: census-programs
 check-certificate:
 	python3 scripts/gpc_certificate.py --self-test 8
 
-check: check-python check-programs check-differential check-shards \
+check: check-python check-atlas check-programs check-differential check-shards \
 	check-census check-certificate
 
 paper:

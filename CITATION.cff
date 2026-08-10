@@ -2,8 +2,18 @@ cff-version: 1.2.0
 message: "Please cite the accompanying manuscript."
 title: "Balance Constants, Majority Cycles, and the Gold Partition Conjecture through Fourteen Elements"
 type: software
-version: "2.0.0"
+version: "2.1.0"
 doi: "10.5281/zenodo.21576029"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21576029"
+    description: "Moving Zenodo concept DOI; resolves to the latest release."
+  - type: doi
+    value: "10.5281/zenodo.21865430"
+    description: "Immutable DOI for Release 2.1 and its small-order poset atlas."
+  - type: doi
+    value: "10.5281/zenodo.21696940"
+    description: "Immutable DOI for Release 2 and its order-14 census artifacts."
 authors:
   - family-names: Gupta
     given-names: Anish
@@ -19,7 +29,11 @@ preferred-citation:
       given-names: Anish
       orcid: "https://orcid.org/0009-0008-8137-7729"
   year: 2026
-  doi: "10.5281/zenodo.21576029"
+  url: "https://arxiv.org/abs/2607.23926"
+  identifiers:
+    - type: other
+      value: "arXiv:2607.23926"
+      description: "Stable manuscript identifier."
 keywords:
   - posets
   - linear extensions

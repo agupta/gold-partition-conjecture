@@ -1,0 +1,300 @@
+{
+  "$id": "https://github.com/agupta/gold-partition-conjecture/blob/main/data/poset-atlas-schema-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "balance": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/fraction"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "balance_pairs": {
+      "items": {
+        "$ref": "#/$defs/pair"
+      },
+      "type": "array"
+    },
+    "canonical_witness": {
+      "pattern": "^[1-9][0-9]?:[0-9a-f]+$",
+      "type": "string"
+    },
+    "dual_id": {
+      "pattern": "^poset-v1:[1-9][0-9]?:[0-9a-f]+$",
+      "type": "string"
+    },
+    "encodings": {
+      "additionalProperties": false,
+      "properties": {
+        "cover_upper_masks": {
+          "items": {
+            "pattern": "^[0-9a-f]+$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hasse_digraph6": {
+          "pattern": "^&",
+          "type": "string"
+        },
+        "strict_upper_masks": {
+          "items": {
+            "pattern": "^[0-9a-f]+$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "strict_upper_masks",
+        "cover_upper_masks",
+        "hasse_digraph6"
+      ],
+      "type": "object"
+    },
+    "gpc_certificate": {
+      "additionalProperties": false,
+      "properties": {
+        "coarse": {
+          "enum": [
+            "chain",
+            "pair",
+            "triple",
+            "open"
+          ]
+        },
+        "detailed": {
+          "enum": [
+            "chain",
+            "bilateral",
+            "low-slave",
+            "half-balanced",
+            "triple",
+            "open"
+          ]
+        }
+      },
+      "required": [
+        "detailed",
+        "coarse"
+      ],
+      "type": "object"
+    },
+    "linear_extensions": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "majority": {
+      "additionalProperties": false,
+      "properties": {
+        "full_cycle_spectrum": {
+          "items": {
+            "minimum": 3,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "full_edges": {
+          "items": {
+            "$ref": "#/$defs/pair"
+          },
+          "type": "array"
+        },
+        "incomparable_cycle_spectrum": {
+          "items": {
+            "minimum": 3,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "incomparable_edges": {
+          "items": {
+            "$ref": "#/$defs/pair"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "full_edges",
+        "incomparable_edges",
+        "full_cycle_spectrum",
+        "incomparable_cycle_spectrum"
+      ],
+      "type": "object"
+    },
+    "order": {
+      "maximum": 15,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "order_ideals": {
+      "minimum": 2,
+      "type": "integer"
+    },
+    "pair_probabilities": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "x_before_y": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "y": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "y_before_x": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "x_before_y",
+          "y_before_x"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "poset_id": {
+      "pattern": "^poset-v1:[1-9][0-9]?:[0-9a-f]+$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "poset-atlas-v1"
+    },
+    "self_dual": {
+      "type": "boolean"
+    },
+    "structure": {
+      "additionalProperties": false,
+      "properties": {
+        "comparable_pairs": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cover_relations": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "equality_family": {
+          "type": "boolean"
+        },
+        "hasse_connected": {
+          "type": "boolean"
+        },
+        "height": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximal_elements": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "minimal_elements": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "ordinal_indecomposable": {
+          "type": "boolean"
+        },
+        "ordinal_summand_ids": {
+          "items": {
+            "pattern": "^poset-v1:[1-9][0-9]?:[0-9a-f]+$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ordinal_summand_sizes": {
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "width": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "comparable_pairs",
+        "cover_relations",
+        "minimal_elements",
+        "maximal_elements",
+        "width",
+        "height",
+        "hasse_connected",
+        "ordinal_indecomposable",
+        "ordinal_summand_sizes",
+        "ordinal_summand_ids",
+        "equality_family"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "poset_id",
+    "order",
+    "canonical_witness",
+    "dual_id",
+    "self_dual",
+    "encodings",
+    "structure",
+    "linear_extensions",
+    "order_ideals",
+    "balance",
+    "balance_pairs",
+    "pair_probabilities",
+    "majority",
+    "gpc_certificate"
+  ],
+  "title": "Gold Partition poset atlas record, version 1",
+  "type": "object",
+  "$defs": {
+    "fraction": {
+      "additionalProperties": false,
+      "properties": {
+        "denominator": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "numerator": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "type": "object"
+    },
+    "pair": {
+      "items": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  }
+}

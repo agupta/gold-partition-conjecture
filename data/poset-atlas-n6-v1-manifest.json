@@ -1,0 +1,53 @@
+{
+  "data_file": "poset-atlas-n6-v1.jsonl",
+  "data_sha256": "fc6866226d90692474b9c8a993233ebdb7c9867e42fb1be329e61f4868e529b8",
+  "dataset": "complete atlas of unlabeled posets of order 6",
+  "expected_record_count": 318,
+  "generator": "scripts/build_poset_atlas.py",
+  "identifier_definition": "poset-v1: followed by the lexicographically least four-hex-digit-per-vertex strict-upper-set witness over all vertex labelings",
+  "order": 6,
+  "record_count": 318,
+  "schema_version": "poset-atlas-v1",
+  "summary": {
+    "balance": {
+      "1/2": 229,
+      "1/3": 5,
+      "10/21": 2,
+      "11/23": 2,
+      "11/24": 2,
+      "13/27": 2,
+      "15/37": 2,
+      "16/35": 2,
+      "19/42": 2,
+      "19/45": 2,
+      "2/5": 11,
+      "28/61": 1,
+      "3/7": 10,
+      "3/8": 2,
+      "4/11": 2,
+      "4/9": 10,
+      "5/11": 6,
+      "5/13": 2,
+      "5/14": 1,
+      "6/13": 4,
+      "7/15": 9,
+      "7/16": 2,
+      "8/19": 3,
+      "9/19": 2,
+      "9/20": 2,
+      "chain": 1
+    },
+    "gpc_certificate_coarse": {
+      "chain": 1,
+      "pair": 305,
+      "triple": 12
+    },
+    "majority_cycle_spectrum": {
+      "acyclic": 318
+    },
+    "ordinal_indecomposable": {
+      "false": 134,
+      "true": 184
+    }
+  }
+}

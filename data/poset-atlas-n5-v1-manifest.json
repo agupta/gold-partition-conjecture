@@ -1,0 +1,36 @@
+{
+  "data_file": "poset-atlas-n5-v1.jsonl",
+  "data_sha256": "d05caee2acf403997daf1b1470ce6bc085c4389274224271f13edd7f6fd0c55c",
+  "dataset": "complete atlas of unlabeled posets of order 5",
+  "expected_record_count": 63,
+  "generator": "scripts/build_poset_atlas.py",
+  "identifier_definition": "poset-v1: followed by the lexicographically least four-hex-digit-per-vertex strict-upper-set witness over all vertex labelings",
+  "order": 5,
+  "record_count": 63,
+  "schema_version": "poset-atlas-v1",
+  "summary": {
+    "balance": {
+      "1/2": 46,
+      "1/3": 3,
+      "2/5": 5,
+      "3/7": 2,
+      "3/8": 1,
+      "4/11": 1,
+      "4/9": 2,
+      "7/15": 2,
+      "chain": 1
+    },
+    "gpc_certificate_coarse": {
+      "chain": 1,
+      "pair": 60,
+      "triple": 2
+    },
+    "majority_cycle_spectrum": {
+      "acyclic": 63
+    },
+    "ordinal_indecomposable": {
+      "false": 32,
+      "true": 31
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21576029.svg)](https://doi.org/10.5281/zenodo.21576029)
 
+[Manuscript: arXiv:2607.23926](https://arxiv.org/abs/2607.23926) ·
+[Immutable Release 2.1 archive](https://doi.org/10.5281/zenodo.21865430) ·
+[Immutable Release 2 archive](https://doi.org/10.5281/zenodo.21696940)
+
 Two exhaustive computations over all 1,338,193,159,771 unlabeled posets on
 fourteen elements. The first is a census of exact balance constants and
 linear-extension-majority cycles, extending by one order the complete census
@@ -139,6 +143,33 @@ The complete order-14 census aggregate, including every extremal witness, the
 full low-balance tail, and the equality representatives, is recorded in
 [`data/census-n14.txt`](data/census-n14.txt).
 
+## Research atlas
+
+Release 2.1 adds a complete, locally reproducible atlas of every unlabeled
+poset on seven or fewer elements: 2,450 classes in under 4 MB, one file per
+order.  Its purpose is to let researchers test structural questions and data
+workflows before larger extracts are considered.  Every row contains a stable
+label-independent identifier, exact pair probabilities, balance data, majority
+edges and cycle spectra, structural invariants, ordinal summands, a dual join,
+and the Gold Partition certificate class.
+
+- [Atlas documentation](data/poset-atlas-README.md)
+- [JSON Schema](data/poset-atlas-schema-v1.json)
+- JSON Lines data and checksum-bearing manifests, by order:
+  [1](data/poset-atlas-n1-v1.jsonl), [2](data/poset-atlas-n2-v1.jsonl),
+  [3](data/poset-atlas-n3-v1.jsonl), [4](data/poset-atlas-n4-v1.jsonl),
+  [5](data/poset-atlas-n5-v1.jsonl), [6](data/poset-atlas-n6-v1.jsonl),
+  [7](data/poset-atlas-n7-v1.jsonl)
+
+Row counts are A000112(1) through A000112(7), and identifiers are unique
+across the whole range, so the files can be concatenated and used as one
+table.  Ordinal summand identifiers point into the smaller orders: all 3,784
+summand references resolve, 2,207 of them across files.
+
+The prototype is a complete small-order universe, not a sample of order-14
+classes.  The order-14 shards retain aggregates and selected witnesses rather
+than one row per enumerated poset, so no full order-14 atlas is claimed.
+
 First validate the complete shard inventory, completion metadata, payload
 seals, aggregate counters, and every retained witness:
 
@@ -200,11 +231,29 @@ scripts/aggregate_census.py 12 64 results/census-n12
 `src/majority_census.c` is an earlier full-pair implementation retained for
 cross-checks.
 
+### Extending to order 15
+
+The method extends to order 15 without modification.  Scaling the measured
+order-14 production run by the ratio of unlabeled poset counts gives a
+projection of roughly 86,000 core-hours and, at the Spot prices recorded for
+the order-14 campaign, on the order of $1,000.  An order-15 aggregate would be
+required to reproduce the known total 68,275,077,901,156 unlabeled posets with
+a single chain, a complete certificate partition, and no open classes.
+
+These figures are a projection from a completed run, not the result of an
+order-15 pilot, and no order-15 computation has been performed.  Nothing is
+claimed or predicted about what such a run would find.
+
 ## Citation and license
 
 The source and data archive is available from
 [Zenodo](https://doi.org/10.5281/zenodo.21576029). That is the concept DOI and
-always resolves to the latest version; each release also has its own version
-DOI, recorded in the corresponding data file. Citation metadata are
-provided in [`CITATION.cff`](CITATION.cff). The local source is released under
-the MIT License; nauty and `genposetg` remain under their upstream terms.
+always resolves to the latest version.  The immutable archive for this
+release, Release 2.1, is
+[10.5281/zenodo.21865430](https://doi.org/10.5281/zenodo.21865430), and the
+immutable archive for Release 2 and its order-14 census artifacts is
+[10.5281/zenodo.21696940](https://doi.org/10.5281/zenodo.21696940);
+each computational data file records the immutable DOI of the release it
+describes. Citation metadata are provided in
+[`CITATION.cff`](CITATION.cff). The local source is released under the MIT
+License; nauty and `genposetg` remain under their upstream terms.
