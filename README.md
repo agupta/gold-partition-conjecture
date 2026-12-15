@@ -1,3 +1,5 @@
+> **This project has moved to [agupta/math/gold-partition-conjecture](https://github.com/agupta/math/tree/main/gold-partition-conjecture).** Please use that directory for current files and [agupta/math](https://github.com/agupta/math/issues) for new issues. This copy preserves earlier citations and file links.
+
 # Balance Constants, Majority Cycles, and the Gold Partition Conjecture through Fourteen Elements
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21576029.svg)](https://doi.org/10.5281/zenodo.21576029)
